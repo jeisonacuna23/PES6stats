@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PES6stats.Yellow" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/yellow_primary</item>
+        <item name="colorOnPrimary">@color/yellow_ink</item>
+        <item name="colorPrimaryContainer">@color/yellow_surface</item>
+        <item name="colorOnPrimaryContainer">@color/yellow_ink</item>
+        <item name="colorSecondary">@color/yellow_dark</item>
+        <item name="colorOnSecondary">@color/yellow_ink</item>
+        <item name="android:colorBackground">@color/yellow_bg</item>
+        <item name="colorSurface">@color/yellow_bg</item>
+        <item name="colorOnSurface">@color/yellow_ink</item>
+        <item name="colorSurfaceVariant">@color/yellow_surface</item>
+        <item name="colorOnSurfaceVariant">@color/yellow_ink</item>
+        <item name="android:windowBackground">@color/yellow_bg</item>
+        <item name="android:statusBarColor">@color/yellow_dark</item>
+        <item name="android:navigationBarColor">@color/yellow_dark</item>
+        <item name="android:textColor">@color/yellow_ink</item>
+        <item name="android:textColorHint">@color/yellow_deep</item>
+    </style>
+</resources>

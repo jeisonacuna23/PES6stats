@@ -1,9 +1,12 @@
 package com.stats.pes6
 
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.text.InputType
+import android.view.Gravity
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 
 class MainActivity : AppCompatActivity() {
 
@@ -48,30 +51,51 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val inkColor = ContextCompat.getColor(this, R.color.yellow_ink)
+        val deepColor = ContextCompat.getColor(this, R.color.yellow_deep)
+        val checkTint = ColorStateList.valueOf(deepColor)
+
+        val etNationality = findViewById<EditText>(R.id.etNationality)
+        val etAge = findViewById<EditText>(R.id.etAge)
+        val etHeight = findViewById<EditText>(R.id.etHeight)
+        val etWeight = findViewById<EditText>(R.id.etWeight)
         val spinnersContainer = findViewById<LinearLayout>(R.id.generalSpinnersContainer)
         val positionsContainer = findViewById<LinearLayout>(R.id.positionsContainer)
         val spRegisteredPosition = findViewById<Spinner>(R.id.spRegisteredPosition)
         val abilitiesContainer = findViewById<LinearLayout>(R.id.abilitiesContainer)
         val specialsContainer = findViewById<LinearLayout>(R.id.specialAbilitiesContainer)
-        val btnResetZero = findViewById<Button>(R.id.btnResetZero)
+        val btnClearAll = findViewById<Button>(R.id.btnClearAll)
 
         generalSelectFields.forEach { (label, options) ->
-            val tv = TextView(this).apply { text = label }
+            val tv = TextView(this).apply {
+                text = label
+                setTextColor(inkColor)
+                textSize = 13f
+                setPadding(2, 10, 2, 4)
+            }
             val sp = Spinner(this).apply {
                 adapter = ArrayAdapter(
                     this@MainActivity,
                     android.R.layout.simple_spinner_dropdown_item,
                     options
                 )
+                background = ContextCompat.getDrawable(this@MainActivity, R.drawable.bg_yellow_input)
                 minimumHeight = 120
+                setPadding(24, 8, 24, 8)
             }
             spinnersContainer.addView(tv)
             spinnersContainer.addView(sp)
         }
 
+        val positionChecks = mutableListOf<CheckBox>()
         positions.forEach { pos ->
-            val cb = CheckBox(this).apply { text = pos }
+            val cb = CheckBox(this).apply {
+                text = pos
+                setTextColor(inkColor)
+                buttonTintList = checkTint
+            }
             positionsContainer.addView(cb)
+            positionChecks.add(cb)
         }
 
         spRegisteredPosition.adapter = ArrayAdapter(
@@ -84,18 +108,22 @@ class MainActivity : AppCompatActivity() {
         abilityStats.forEach { statName ->
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, 5, 0, 5)
             }
             val tv = TextView(this).apply {
                 text = statName
+                setTextColor(inkColor)
+                textSize = 14f
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             }
             val et = EditText(this).apply {
-                setText("0")
+                hint = ""
                 inputType = InputType.TYPE_CLASS_NUMBER
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { minWidth = 160 }
+                gravity = Gravity.CENTER
+                setTextColor(inkColor)
+                background = ContextCompat.getDrawable(this@MainActivity, R.drawable.bg_yellow_input)
+                layoutParams = LinearLayout.LayoutParams(180, 110)
             }
             row.addView(tv)
             row.addView(et)
@@ -103,13 +131,25 @@ class MainActivity : AppCompatActivity() {
             abilityInputs.add(et)
         }
 
+        val specialChecks = mutableListOf<CheckBox>()
         specialAbilities.forEach { ability ->
-            val cb = CheckBox(this).apply { text = ability }
+            val cb = CheckBox(this).apply {
+                text = ability
+                setTextColor(inkColor)
+                buttonTintList = checkTint
+            }
             specialsContainer.addView(cb)
+            specialChecks.add(cb)
         }
 
-        btnResetZero.setOnClickListener {
-            abilityInputs.forEach { it.setText("0") }
+        btnClearAll.setOnClickListener {
+            etNationality.text.clear()
+            etAge.text.clear()
+            etHeight.text.clear()
+            etWeight.text.clear()
+            abilityInputs.forEach { it.text.clear() }
+            positionChecks.forEach { it.isChecked = false }
+            specialChecks.forEach { it.isChecked = false }
         }
     }
 }

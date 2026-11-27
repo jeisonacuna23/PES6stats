@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="yellow_primary">#FFD60A</color>
+    <color name="yellow_dark">#E6B800</color>
+    <color name="yellow_deep">#B88A00</color>
+    <color name="yellow_bg">#FFF3B0</color>
+    <color name="yellow_surface">#FFE66D</color>
+    <color name="yellow_card">#FFEA85</color>
+    <color name="yellow_field">#FFF9D6</color>
+    <color name="yellow_ink">#261E00</color>
+</resources>
